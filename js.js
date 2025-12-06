@@ -1,5 +1,64 @@
 // Grupo Suraqua SMA - Interactive JavaScript
+document.addEventListener("DOMContentLoaded", () => {
+    const slider = document.getElementById("slider1");
+    const slides = slider.querySelector(".slides");
+    const prevBtn = slider.querySelector(".prev");
+    const nextBtn = slider.querySelector(".next");
+    const total = slides.children.length;
+    let index = 0;
 
+    function updateSlide() {
+        slides.style.transform = `translateX(-${index * 100}%)`;
+    }
+
+    prevBtn.addEventListener("click", () => {
+        index = (index - 1 + total) % total;
+        updateSlide();
+    });
+
+    nextBtn.addEventListener("click", () => {
+        index = (index + 1) % total;
+        updateSlide();
+    });
+});
+const sliderIndex = {};
+const sliderIntervals = {};
+
+// Mover slider manual o automático
+function moveSlide(sliderId, direction = 1) {
+    const slider = document.getElementById(sliderId);
+    const slides = slider.querySelector(".slides");
+    const images = slides.querySelectorAll("img");
+
+    // Inicializamos índice si no existe
+    if (!(sliderId in sliderIndex)) sliderIndex[sliderId] = 0;
+
+    sliderIndex[sliderId] += direction;
+
+    // Control de límites
+    if (sliderIndex[sliderId] >= images.length) sliderIndex[sliderId] = 0;
+    if (sliderIndex[sliderId] < 0) sliderIndex[sliderId] = images.length - 1;
+
+    // Mover
+    slides.style.transform = `translateX(-${sliderIndex[sliderId] * 100}%)`;
+}
+
+// Función para iniciar auto-slide
+function startAutoSlide(sliderId) {
+    // Evitar múltiples intervalos en el mismo slider
+    if (sliderIntervals[sliderId]) return;
+
+    sliderIntervals[sliderId] = setInterval(() => {
+        moveSlide(sliderId, 1);
+    }, 4000); // Cambia cada 4 segundos
+}
+
+// Iniciar automáticamente TODOS los sliders al cargar la página
+window.addEventListener("DOMContentLoaded", () => {
+    document.querySelectorAll(".slider").forEach(slider => {
+        startAutoSlide(slider.id);
+    });
+});
 // Navigation functionality
 const navbar = document.getElementById("navbar")
 const navToggle = document.getElementById("navToggle")

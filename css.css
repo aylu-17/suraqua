@@ -11,23 +11,29 @@
 
 /* Custom Properties */
 :root {
-  /* Colors - Modern palette with warm earth tones */
-  --color-primary: #8b7355;
-  --color-primary-light: #a89080;
-  --color-primary-dark: #6b5845;
-  --color-accent: #d4a574;
-  --color-accent-light: #e8c9a0;
+ /* GRIS TOPO / BASE */
+  --color-primary: #4b4642;        /* Topo oscuro */
+  --color-primary-light: #6a6460;  /* Topo medio */
+  --color-primary-dark: #35312f;   /* Más profundo */
 
-  --color-bg: #fdfcfa;
-  --color-bg-alt: #f8f6f3;
-  --color-surface: #ffffff;
+  /* GRISES METÁLICOS (del logo) */
+  --color-accent: #bfc0c2;          /* Gris metal suave */
+  --color-accent-light: #d8d9da;    /* Iluminación plateada */
+  --color-accent-dark: #8f9092;     /* Sombra metálica */
 
-  --color-text: #1a1614;
-  --color-text-light: #6b6560;
-  --color-text-muted: #9d9590;
+  /* SUPERFICIES / FONDOS */
+  --color-bg: #f2f2f3;              /* Gris muy claro, elegante */
+  --color-bg-alt: #e7e7e8;          /* Fondo alterno */
+  --color-surface: #ffffff;         /* Blanco */
 
-  --color-border: #e8e5e1;
-  --color-border-light: #f2f0ed;
+  /* TEXTOS */
+  --color-text: #1c1b1b;           /* Casi negro (para buena lectura) */
+  --color-text-light: #6a6a6b;     /* Gris claro */
+  --color-text-muted: #8d8d8f;     /* Gris suave apagado */
+
+  /* BORDES */
+  --color-border: #d4d4d5;
+  --color-border-light: #e6e6e7;
 
   /* Typography */
   --font-display: "Playfair Display", Georgia, serif;
@@ -679,9 +685,7 @@ img {
   transition: transform var(--transition-slow);
 }
 
-.portfolio-item:hover .portfolio-image img {
-  transform: scale(1.1);
-}
+
 
 .portfolio-overlay {
   position: absolute;
@@ -713,7 +717,36 @@ img {
   font-size: 1.5rem;
   font-weight: 700;
 }
+/* Las imágenes en fila horizontal */
+.slider {
+    position: relative;
+    overflow: hidden;
+}
 
+.slides {
+    display: flex;
+    transition: transform 0.4s ease;
+}
+
+.slides img {
+    width: 100%;
+    flex-shrink: 0;
+}
+
+.slide-btn {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    background: rgba(0,0,0,0.4);
+    color: white;
+    border: none;
+    font-size: 24px;
+    cursor: pointer;
+    z-index: 5;
+}
+
+.slide-btn.prev { left: 10px; }
+.slide-btn.next { right: 10px; }
 /* CTA Section */
 .cta {
   background: linear-gradient(135deg, var(--color-primary-dark) 0%, var(--color-primary) 100%);
@@ -804,6 +837,8 @@ img {
 a.method-value:hover {
   color: var(--color-primary);
 }
+
+
 
 .social-links {
   display: flex;
